@@ -1,0 +1,26 @@
+{% extends 'global/base.html' %}
+{% load static %}
+{% block content %}
+<div class="banner">
+    <img class="image-banner-curto" src="{% static 'main/img/baner-curto.jpg' %}">
+</div>
+<div class="map-container">
+    <div class="search-bar" style="width: 30rem;">
+        <button class="open hidden">☰</button>
+        <div id="hidden-menu">
+            <form action="" class="placa-form">
+                <button class="close">✖</button>
+                <label>{{ forms.placa.label }}</label>
+                {{ forms.placa }}
+                <button class='localizar'>Localizar</button>
+            </form>
+            {% if resultado %}
+                {% include 'veiculos/partials/info_veiculo.html' %}
+            {% endif %}
+        </div>
+    </div>
+    <img src="/media/main/mapa/mapa.jpg" alt="Imagem do mapa" class="map">
+</div>
+{% endblock content %}
+{% comment %} MELHORAR ESSE JS, E MUDAR ELE DE LUGAR {% endcomment %}
+{% block script %}<script src="{% static 'main/js/test.js' %}"></script>{% endblock script %}
